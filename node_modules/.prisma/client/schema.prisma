@@ -1,0 +1,17 @@
+datasource db {
+  provider = "sqlite" // pode trocar para postgresql ou mysql se quiser
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  userId    String?
+  type      String
+  value     Float?
+  timestamp DateTime @default(now())
+  metadata  Json?
+}
